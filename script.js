@@ -1054,3 +1054,235 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+/* ======================================
+   REVENUE BY PRODUCT - DOUGHNUT CHART
+====================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const revenueCanvas = document.getElementById(
+        "productRevenueChart"
+    );
+
+    if (!revenueCanvas || typeof Chart === "undefined") {
+        console.warn("Product revenue chart could not be initialized.");
+        return;
+    }
+
+    // Prevent duplicate chart instances
+    const existingChart = Chart.getChart(revenueCanvas);
+
+    if (existingChart) {
+        existingChart.destroy();
+    }
+
+    // Format values in Indian Rupees
+    const formatINR = value => {
+        return "₹" + Number(value).toLocaleString("en-IN");
+    };
+
+    // Actual product revenue from sales quantity × price
+    const productRevenue = {
+        labels: [
+            "Laptop",
+            "Monitor",
+            "Mouse",
+            "Keyboard"
+        ],
+
+        values: [
+            250000,
+            60000,
+            11500,
+            8400
+        ]
+    };
+
+    // Total revenue shown inside the doughnut
+    const totalRevenue = productRevenue.values.reduce(
+        (total, value) => total + value,
+        0
+    );
+
+    new Chart(revenueCanvas, {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: productRevenue.labels,
+
+            datasets: [{
+
+                label: "Product Revenue",
+
+                data: productRevenue.values,
+
+                backgroundColor: [
+                    "#C9A76A",
+                    "#A98243",
+                    "#E3C58C",
+                    "#F0D49B"
+                ],
+
+                borderColor: "#171B22",
+
+                borderWidth: 4,
+
+                hoverBorderColor: "#FFFFFF",
+
+                hoverBorderWidth: 2,
+
+                hoverOffset: 12,
+
+                borderRadius: 5,
+
+                spacing: 3
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            cutout: "65%",
+
+            animation: {
+
+                duration: 1600,
+
+                animateRotate: true,
+
+                animateScale: true,
+
+                easing: "easeOutQuart"
+
+            },
+
+            plugins: {
+
+                legend: {
+
+                    display: true,
+
+                    position: "bottom",
+
+                    labels: {
+
+                        color: "#C9A76A",
+
+                        padding: 18,
+
+                        usePointStyle: true,
+
+                        pointStyle: "circle",
+
+                        font: {
+                            size: 11
+                        }
+
+                    }
+
+                },
+
+                tooltip: {
+
+                    backgroundColor: "#20242C",
+
+                    titleColor: "#F0D49B",
+
+                    bodyColor: "#FFFFFF",
+
+                    borderColor: "#C9A76A",
+
+                    borderWidth: 1,
+
+                    padding: 12,
+
+                    callbacks: {
+
+                        label: function(context) {
+
+                            return context.label + ": " +
+                                formatINR(context.parsed);
+
+                        },
+
+                        afterLabel: function(context) {
+
+                            const percentage = (
+                                context.parsed / totalRevenue
+                            ) * 100;
+
+                            return percentage.toFixed(1) +
+                                "% of total revenue";
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        },
+
+        plugins: [{
+
+            id: "productRevenueCenterText",
+
+            afterDraw: function(chart) {
+
+                const { ctx, chartArea } = chart;
+
+                if (!chartArea) return;
+
+                const centerX = (
+                    chartArea.left + chartArea.right
+                ) / 2;
+
+                const centerY = (
+                    chartArea.top + chartArea.bottom
+                ) / 2;
+
+                ctx.save();
+
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+
+                ctx.fillStyle = "#AEB2BA";
+                ctx.font = "11px Arial";
+
+                ctx.fillText(
+                    "TOTAL REVENUE",
+                    centerX,
+                    centerY - 13
+                );
+
+                ctx.fillStyle = "#E3C58C";
+                ctx.font = "bold 17px Arial";
+
+                ctx.fillText(
+                    formatINR(totalRevenue),
+                    centerX,
+                    centerY + 13
+                );
+
+                ctx.restore();
+
+            }
+
+        }]
+
+    });
+
+    console.log(
+        "Product revenue doughnut chart initialized successfully."
+    );
+
+});
