@@ -1286,3 +1286,68 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
 });
+
+// LIVE INDIAN STANDARD TIME CLOCK
+function updateISTClock() {
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    }).format(now);
+
+    const date = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    }).format(now);
+
+    const timeElement = document.getElementById("ist-time");
+    const dateElement = document.getElementById("ist-date");
+
+    if (timeElement && dateElement) {
+        timeElement.textContent = time;
+        dateElement.textContent = date;
+    }
+}
+
+// Update immediately and then every second
+updateISTClock();
+setInterval(updateISTClock, 1000);
+
+// LIVE INDIAN STANDARD TIME CLOCK
+function updateISTClock() {
+    const now = new Date();
+
+    const time = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    }).format(now);
+
+    const date = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    }).format(now);
+
+    const timeElement = document.getElementById("ist-time");
+    const dateElement = document.getElementById("ist-date");
+
+    if (timeElement && dateElement) {
+        timeElement.textContent = time;
+        dateElement.textContent = date;
+    }
+}
+
+updateISTClock();
+setInterval(updateISTClock, 1000);
