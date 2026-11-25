@@ -1351,3 +1351,36 @@ function updateISTClock() {
 
 updateISTClock();
 setInterval(updateISTClock, 1000);
+
+/* =====================================
+   WHATSAPP ENQUIRY FORM
+===================================== */
+
+const whatsappForm = document.getElementById("whatsappForm");
+
+if (whatsappForm) {
+    whatsappForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("enquiryName").value.trim();
+        const email = document.getElementById("enquiryEmail").value.trim();
+        const phone = document.getElementById("enquiryPhone").value.trim();
+        const message = document.getElementById("enquiryMessage").value.trim();
+
+        const whatsappNumber = "917736118772";
+
+        const whatsappMessage =
+            "Hello Naveen!\n\n" +
+            "I would like to make an enquiry.\n\n" +
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Mobile: " + phone + "\n\n" +
+            "Message: " + message;
+
+        const whatsappURL =
+            "https://wa.me/" + whatsappNumber +
+            "?text=" + encodeURIComponent(whatsappMessage);
+
+        window.open(whatsappURL, "_blank");
+    });
+}

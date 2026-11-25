@@ -447,11 +447,14 @@ header {
     line-height: 1.8;
 }
 
+
 .contact-card {
+    width: 100%;
     max-width: 1000px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 22px;
 }
 
@@ -603,34 +606,78 @@ footer {
     }
 }
 
+
 @media (max-width: 768px) {
+
+    /* HEADER */
     header {
-        padding: 20px 5%;
+        padding: 12px 5%;
     }
 
-    .navbar {
+    .header-container {
+        display: flex;
         flex-direction: column;
-        gap: 20px;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .header-container .navbar {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
     }
 
     .navbar ul {
-        gap: 15px;
+        display: flex;
         flex-wrap: wrap;
         justify-content: center;
+        gap: 12px;
     }
 
+    /* HERO */
     .hero {
-        padding: 60px 7%;
+        min-height: auto;
+        padding: 40px 7%;
+        overflow: hidden;
     }
 
     .hero-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
     }
 
+    /* PROFILE PHOTO */
+    .hero-image {
+        order: 1;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-image img {
+        display: block;
+        width: 230px;
+        height: 230px;
+        max-width: 80vw;
+        object-fit: cover;
+    }
+
+    /* HERO TEXT */
     .hero-text {
+        order: 2;
+        width: 100%;
         align-items: center;
         text-align: center;
+        position: relative;
+        z-index: 1;
     }
 
     .hero h1 {
@@ -645,20 +692,12 @@ footer {
         max-width: 100%;
     }
 
-    .hero-image {
-        grid-row: 1;
-    }
-
-    .hero-image img {
-        width: 230px;
-        height: 230px;
-    }
-
     .buttons {
         justify-content: center;
         flex-wrap: wrap;
     }
 
+    /* OTHER SECTIONS */
     .about,
     .skills-section,
     .projects-section,
@@ -703,7 +742,6 @@ footer {
         text-align: center;
     }
 }
-
 
 
 /* FIXED NAVIGATION BAR */
@@ -2719,144 +2757,244 @@ body::after {
     }
 }
 
-/* LIVE IST CLOCK */
-.ist-clock {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    padding: 8px 14px;
-    border: 1px solid rgba(212, 175, 55, 0.35);
-    border-radius: 8px;
-    background: rgba(212, 175, 55, 0.06);
-    white-space: nowrap;
+/* PREMIUM HERO SECTION ANIMATIONS */
+
+#home {
+    animation: heroFadeIn 1.2s ease forwards;
 }
 
-.ist-label {
-    color: #c9a646;
-    font-size: 9px;
-    letter-spacing: 2px;
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* GOLD HIGHLIGHT ON YOUR NAME */
+
+#home h1 span {
+    color: #d4af37;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.18);
+    animation: nameGlow 3s ease-in-out infinite;
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(212, 175, 55, 0.15);
+    }
+    50% {
+        text-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+    }
+}
+
+/* HERO BUTTON HOVER EFFECT */
+
+#home a {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#home a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+/* ACCESSIBILITY: REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #home,
+    #home h1 span {
+        animation: none;
+    }
+
+    #home a {
+        transition: none;
+    }
+}
+
+/* =====================================
+   PREMIUM HERO BACKGROUND EFFECTS
+===================================== */
+
+/* HERO BACKGROUND SETUP */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* SOFT GOLD GRADIENT GLOW */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 5%;
+    left: 5%;
+    background: radial-gradient(
+        circle,
+        rgba(212, 175, 55, 0.13) 0%,
+        rgba(212, 175, 55, 0.05) 40%,
+        transparent 70%
+    );
+    filter: blur(35px);
+    z-index: -1;
+    pointer-events: none;
+    animation: goldBackgroundGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes goldBackgroundGlow {
+    from {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* FLOATING GOLD PARTICLES */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(212,175,55,0.8) 1px, transparent 2px),
+        radial-gradient(circle, rgba(212,175,55,0.5) 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(212,175,55,0.6) 1px, transparent 2px),
+        radial-gradient(circle, rgba(212,175,55,0.4) 1.5px, transparent 2.5px);
+    background-size: 180px 180px, 250px 250px, 320px 320px, 400px 400px;
+    background-position: 20px 30px, 100px 120px, 180px 60px, 250px 200px;
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatingGoldParticles 18s linear infinite;
+}
+
+@keyframes floatingGoldParticles {
+    from {
+        background-position:
+            20px 30px,
+            100px 120px,
+            180px 60px,
+            250px 200px;
+    }
+
+    to {
+        background-position:
+            20px -150px,
+            100px -130px,
+            180px -240px,
+            250px -200px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after {
+        animation: none;
+    }
+}
+
+
+/* =====================================
+   WHATSAPP ENQUIRY FORM
+===================================== */
+
+
+.whatsapp-enquiry {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 25px;
+    padding: 30px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(201, 167, 106, 0.25);
+    border-radius: 14px;
+}
+
+.whatsapp-enquiry h3 {
+    color: #C9A76A;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.whatsapp-enquiry > p {
+    color: #A5AAB3;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: #C9A76A;
+    font-size: 14px;
     font-weight: 600;
 }
 
-#ist-time {
-    color: #d4af37;
-    font-size: 20px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-#ist-date {
-    color: #cccccc;
-    font-size: 11px;
-}
-
-@media (max-width: 700px) {
-    .ist-clock {
-        margin: 12px auto;
-        width: fit-content;
-    }
-}
-
-/* HEADER WITH LIVE IST CLOCK */
-header {
+.form-group input,
+.form-group textarea {
     width: 100%;
-}
-
-.header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 10px 5%;
-}
-
-.header-container .navbar {
-    flex: 1;
-    min-width: 0;
-}
-
-.ist-clock {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 12px;
-    border: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 14px;
+    background: #101820;
+    color: #ffffff;
+    border: 1px solid rgba(201, 167, 106, 0.3);
     border-radius: 8px;
-    background: rgba(212, 175, 55, 0.06);
-    flex-shrink: 0;
-}
-
-.ist-label {
-    color: #c9a646;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-#ist-time {
-    color: #d4af37;
-    font-size: 18px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-
-#ist-date {
-    color: #ccc;
-    font-size: 11px;
-}
-
-@media (max-width: 900px) {
-    .header-container {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .header-container .navbar {
-        width: 100%;
-    }
-}
-
-/* PREMIUM GOLD GLOW FOR IST CLOCK */
-@keyframes istGoldGlow {
-    0%, 100% {
-        box-shadow: 0 0 5px rgba(212, 175, 55, 0.08);
-        border-color: rgba(212, 175, 55, 0.30);
-    }
-
-    50% {
-        box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
-        border-color: rgba(212, 175, 55, 0.65);
-    }
-}
-
-.ist-clock {
-    animation: istGoldGlow 3s ease-in-out infinite;
-    transition: transform 0.3s ease;
-}
-
-.ist-clock:hover {
-    transform: translateY(-2px);
-}
-
-/* COMPACT IST CLOCK */
-.ist-clock {
-    padding: 5px 9px;
-    gap: 2px;
-    border-radius: 6px;
-}
-
-.ist-label {
-    font-size: 7px;
-    letter-spacing: 1px;
-}
-
-#ist-time {
+    outline: none;
+    font-family: inherit;
     font-size: 14px;
 }
 
-#ist-date {
-    font-size: 9px;
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #C9A76A;
+    box-shadow: 0 0 8px rgba(201, 167, 106, 0.15);
 }
 
+.form-group textarea {
+    resize: vertical;
+}
+
+.whatsapp-btn {
+    width: 100%;
+    padding: 15px;
+    background: #25D366;
+    color: #07140C;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.whatsapp-btn:hover {
+    background: #20BA5A;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+}
+
+/* MOBILE FORM */
+
+@media (max-width: 768px) {
+    .whatsapp-enquiry {
+        padding: 20px;
+    }
+}
